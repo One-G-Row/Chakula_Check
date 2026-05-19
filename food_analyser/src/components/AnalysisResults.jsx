@@ -69,14 +69,14 @@ const AnalysisResults = ({analysis, loading, image}) => {
       </section>
 
       <div className="grid gap-6 lg:grid-cols-[1.4fr_0.6fr]">
-        <div className="w-96 h-auto rounded-[32px] border border-slate-300/30 bg-white p-8 shadow-[0_18px_35px_rgba(6,27,14,0.08)]">
+        <div className="lg:w-96 h-auto rounded-[32px] border border-slate-300/30 bg-white p-8 shadow-[0_18px_35px_rgba(6,27,14,0.08)]">
           <div className="text-sm font-semibold uppercase tracking-[0.18em] text-emerald-700"> Recommendation</div>
           <p className="mt-4 text-sm leading-7 text-slate-600">
            {result.recommendation}
           </p>
         </div>
     
-        <div className="w-112 rounded-[32px] border border-slate-200 bg-slate-50 p-8 shadow-sm">
+        <div className="lg:w-108 rounded-[32px] border border-slate-200 bg-slate-50 p-8 shadow-sm">
           <div className="w-1/2 text-4xl font-semibold text-emerald-950">Indicators</div>
           {result.indicators.map((indicator, index) => (
             <ul key={index} className="mt-2 text-sm text-slate-600">
