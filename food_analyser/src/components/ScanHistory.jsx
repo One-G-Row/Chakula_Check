@@ -1,4 +1,6 @@
 import { useEffect, useState, useRef } from 'react';
+import { jsPDF } from 'jspdf';
+import { autoTable } from "jspdf-autotable";
 
 const ScanHistory = () => {
 
@@ -7,7 +9,6 @@ const ScanHistory = () => {
   const [userId, setUserId] = useState([])
 
   let usid = localStorage.getItem('id') 
-
 
   const API_URL = "http://localhost:3000"
 
@@ -49,6 +50,30 @@ const ScanHistory = () => {
      const uid = userData.filter(scan => scan.UserId === usid).map(scan => scan.UserId)
     setUserId(uid)
   }, [userData])
+
+
+  const handlePdfDownload = () => {
+  const doc = new jsPDF({ orientation: 'landscape', unit: 'px', format: 'a4' });
+  doc.text("Scan History Report", 40, 40);  
+  doc.setFontSize(14);
+  doc.setTextColor(100);
+  doc.setFont("helvetica", "normal");
+  doc.text(`User ID: ${usid}`, 40, 60);
+  doc.text(`Generated on: ${new Date().toLocaleString().slice(0, 10)}`, 40, 80);
+  doc.text(`Time: ${new Date().toLocaleString().slice(9, 16)}`, 40, 100);
+  doc.text(`Total Scans: ${userData.filter(scan => scan.UserId === usid).length}`, 40, 120);
+ 
+  const columns = ["Food Item", "Organic Level", "Non-Organic Level", "Scan Time"];
+  const rows = userData.filter(scan => scan.UserId === usid).map(scan => [scan.FoodItem, scan.OrganicLevel, scan.NonOrganicLevel, scan.ScanTime.slice(12, 16) + (scan.ScanTime.slice(11, 13) >= 12 ? " PM" : " AM")]);
+  autoTable(doc, {
+    head: [columns],
+    body: rows,
+    startY: 110,
+  });
+
+  doc.save(`scan_history_${usid}.pdf`)
+ 
+  }
  
   console.log("User IDs from user data: ", userId)
   console.log("Current user ID: ", usid)
@@ -57,6 +82,7 @@ const ScanHistory = () => {
 
   return (
     <main className="space-y-8">
+
       <section className="rounded-[32px] border border-slate-300/30 bg-white p-8 shadow-[0_18px_35px_rgba(6,27,14,0.08)]">
         <span className="inline-flex rounded-full bg-emerald-100 px-4 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-emerald-700">
           Scan Insights
@@ -103,7 +129,7 @@ const ScanHistory = () => {
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="space-y-2">
                 <p className="text-lg font-semibold text-slate-950">{scan.FoodItem}</p>
-                <span className="text-sm text-slate-500">Scanned at: {scan.ScanTime.slice(11, 16)} </span>
+                <span className="text-sm text-slate-500">Scanned at: {scan.ScanTime.slice(11, 16) } </span>
                 <span className="text-sm text-slate-500">
                   {scan.ScanTime.slice(11, 13) >= 12 ? "PM" : "AM"}
                 </span>
@@ -120,6 +146,9 @@ const ScanHistory = () => {
             </div>
           </div>
         ))}
+        <button onClick={handlePdfDownload} className="inline-flex items-center gap-2 rounded-full bg-emerald-950 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-900">
+         Download Scan History PDF
+       </button>
       </section>
       {userData.length === 0 && (
         <p className="text-center text-lg text-slate-600">Loading scanning data...</p>

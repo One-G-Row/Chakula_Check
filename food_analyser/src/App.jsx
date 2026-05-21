@@ -10,6 +10,7 @@ import Logout from './components/Logout';
 import Signup from './components/Signup';
 import QRCodeScanner from './components/QRCodeScanner';
 import Footer from './components/Footer';
+import Pricing from './components/Pricing';
 
 function App() {
   
@@ -58,6 +59,9 @@ function AppShell() {
   <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
   <path d="M12 8V16M8 12H16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
 </svg>, path: '/guide' },
+    { label: 'Pricing', icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M12 1C6.48 1 2 5.48 2 11s4.48 10 10 10 10-4.48 10-10S17.52 1 12 1zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.31-8.86c-1.77-.45-2.34-.7-2.34-1.54 0-.54.46-1.07 1.38-1.07.88 0 1.42.50 1.42 1.64h1.79c0-1.84-1.30-2.75-3.15-2.75-1.74 0-3.32.97-3.32 2.74 0 1.42.68 2.23 2.56 2.76 1.83.48 2.12.72 2.12 1.60 0 .53-.39 1.14-1.51 1.14-1.23 0-1.75-.75-1.75-1.74h-1.78c0 2.05 1.40 2.90 3.51 2.90 1.95 0 3.42-1.02 3.42-2.75 0-1.68-1.18-2.35-2.90-2.83z" stroke="currentColor" stroke-width="2" fill="currentColor"/>
+</svg>, path: '/pricing' },
   ];
 
   const handleRefresh = () => {
@@ -66,7 +70,7 @@ function AppShell() {
 
   console.log("Authentication state: ", isAuthenticated)
   return (
-    <div className="app-shell grid min-h-screen gap-8 lg:grid-cols-[320px_1fr]">
+    <div className="app-shell grid min-h-screen gap-8 mx-[-1rem] lg:grid-cols-[320px_1fr]">
 
       <aside className="flex min-h-[calc(100vh-48px)] flex-col rounded-[32px] bg-[#0f2b1c] p-8 text-slate-50 shadow-[0_24px_55px_rgba(6,27,14,0.16)]">
         <div className="sidebar-top space-y-8 lg:fixed">
@@ -129,6 +133,7 @@ function AppShell() {
               <Route path="/scanner" element={<QRCodeScanner />} />
               <Route path="/history" element={<ScanHistory />} />
               <Route path="/guide" element={<FoodGuide />} />
+              <Route path="/pricing" element={<Pricing />} />
               <Route path="/results" element={<AnalysisResults />} />
               <Route path="/logout" element={<Logout />} />
             </Routes>
